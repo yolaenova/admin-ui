@@ -11,10 +11,20 @@ function FormSignIn() {
         <div className="mt-16">
           <form action="">
             <div className="mb-6">
-              <LabeledInput />
+              <LabeledInput
+                label="Email Address"
+                type="email"
+                placeholder="hello@example.com"
+                name="email"
+              />
             </div>
             <div className="mb-6">
-              <LabeledInput />
+              <LabeledInput
+                label="Password"
+                type="password"
+                placeholder="*************"
+                name="password"
+              />
             </div>
             <div className="mb-6">
               <CheckBox label="Keep me signed in" id="status" />
