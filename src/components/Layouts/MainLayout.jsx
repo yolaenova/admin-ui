@@ -24,7 +24,7 @@ function MainLayout(props) {
   const menu = [
     { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
     { id: 2, name: "Balances", icon: <Icon.Balance />, link: "/balance" },
-    { id: 3, name: "Transaction", icon: <Icon.Transaction />, link: "/transaction", },
+    { id: 3, name: "Transaction", icon: <Icon.Transaction />, link: "/transaction" },
     { id: 4, name: "Bills", icon: <Icon.Bill />, link: "/bill" },
     { id: 5, name: "Expenses", icon: <Icon.Expense />, link: "/expense" },
     { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
@@ -36,7 +36,7 @@ function MainLayout(props) {
   const handleLogout = async () => {
     try {
       await logoutService();
-      logout(); 
+      logout();
     } catch (err) {
       console.error(err);
       if (err.status === 401) {
@@ -48,17 +48,17 @@ function MainLayout(props) {
   return (
     <>
       <div className={`flex min-h-screen ${theme.name}`}>
-        <aside className="bg-defaultBlack w-28 sm:w-64 text-special-bg2 flex flex-col justify-between px-7 py-12">
+        <nav className="bg-defaultBlack w-28 sm:w-64 text-special-bg2 flex flex-col justify-between px-7 py-12">
           <div>
             <div className="mb-10">
               <Logo variant="secondary" />
             </div>
-            <nav>
+            <div>
               {menu.map((item) => (
                 <NavLink
-                    key={item.id}
-                    to={item.link}
-                	className={({ isActive }) =>
+                  key={item.id}
+                  to={item.link}
+                  className={({ isActive }) =>
                     `flex px-4 py-3 rounded-md hover:text-white hover:font-bold hover:scale-105 ${
                       isActive
                         ? "bg-primary text-white font-bold"
@@ -66,13 +66,13 @@ function MainLayout(props) {
                     }`
                   }
                 >
-                <div>
-                  <div className="mx-auto sm:mx-0">{item.icon}</div>
-                  <div className="ms-3 hidden sm:block">{item.name}</div>
-                </div>
+                  <div>
+                    <div className="mx-auto sm:mx-0">{item.icon}</div>
+                    <div className="ms-3 hidden sm:block">{item.name}</div>
+                  </div>
                 </NavLink>
               ))}
-            </nav>
+            </div>
           </div>
           <div>
             Themes
@@ -107,9 +107,9 @@ function MainLayout(props) {
               </div>
             </div>
           </div>
-        </aside>
+        </nav>
         <div className="bg-special-mainBg flex-1 flex flex-col">
-          <div className="border border-b border-gray-05 px-6 py-7 flex justify-between items-center">
+          <header className="border border-b border-gray-05 px-6 py-7 flex justify-between items-center">
             <div className="flex items-center">
               <div className="font-bold text-2xl me-6">{user.name}</div>
               <div className="text-gray-03 flex">
@@ -123,7 +123,7 @@ function MainLayout(props) {
               </div>
               <Input backgroundColor="bg-white" border="border-white" />
             </div>
-          </div>
+          </header>
           <main className="flex-1 px-6 py-4">{children}</main>
         </div>
       </div>
